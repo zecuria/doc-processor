@@ -1,0 +1,41 @@
+
+[package]
+edition = "2021"
+name    = "doc_processor"
+version = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "pdf-worker"
+path = "src/worker.rs"
+
+[dependencies]
+image         = "0.25"
+indexmap      = "2.9.0"
+napi          = "3.0.0"
+napi-derive   = { version = "3.0.0", features = ["type-def"] }
+pdfium-render = "0.8.34"
+serde         = { version = "1.0.219", features = ["derive"] }
+serde_json    = "1.0.140"
+
+uuid = { version = "1.18.1", features = ["v4"] }
+iceoryx2 = "0.6.1"
+iceoryx2-bb-posix = "0.6.1"
+
+# Dependencies for multiprocessing
+crossbeam-channel = "0.5"
+num_cpus          = "1.16"
+once_cell         = "1.18"
+rkyv              = "0.8.8"
+
+[dev-dependencies]
+base64 = "0.22.1"
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+lto   = true
+strip = "symbols"
